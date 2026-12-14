@@ -1,290 +1,172 @@
-# 📚 Smart Document Assistant: An Intelligent PDF Question-Answering System Using Generative AI and Retrieval-Augmented Generation (RAG)
+# Smart Document Assistant — Generative AI with RAG
 
-## 🚀 Project Overview
+A beginner-friendly PDF question-answering application built with Python, Streamlit, LangChain, Hugging Face sentence embeddings, FAISS, and an OpenAI chat model.
 
-Smart Document Assistant is an intelligent document question-answering application developed using **Python, Generative AI, LangChain, and Retrieval-Augmented Generation (RAG)**.
+## Features
 
-The application allows users to upload PDF documents and ask questions based on their content. Instead of manually searching through lengthy documents, users can interact with an AI-powered chatbot to retrieve relevant information and receive context-aware answers.
+- Upload one or more text-based PDF documents.
+- Extract text while preserving the PDF filename and page number.
+- Split extracted text into overlapping chunks.
+- Create embeddings using `sentence-transformers/all-MiniLM-L6-v2`.
+- Store and search embeddings with FAISS.
+- Retrieve relevant passages for a user question.
+- Generate a grounded answer with an OpenAI chat model.
+- Display the source PDF and page number for retrieved passages.
+- Clear the current knowledge base and chat.
 
-The system uses **Hugging Face Sentence Transformers** to generate text embeddings, **FAISS** for vector similarity search, and an **OpenAI Large Language Model (LLM)** to generate answers based on the retrieved document content.
-
-The application provides an interactive interface using Streamlit and displays relevant source documents and page numbers to help users verify the generated answers.
-
----
-
-## 🎯 Project Objectives
-
-- Develop an intelligent PDF question-answering application using Generative AI.
-- Implement Retrieval-Augmented Generation (RAG) for document-based question answering.
-- Extract and process text from uploaded PDF documents.
-- Generate semantic embeddings using Hugging Face.
-- Store and retrieve document embeddings using FAISS.
-- Integrate LangChain with an LLM for context-aware response generation.
-- Provide an interactive chatbot interface for document interaction.
-
----
-
-## ✨ Key Features
-
-- **PDF Upload:** Upload one or multiple PDF documents.
-- **Text Extraction:** Extract text from PDF documents using PyPDF.
-- **Text Chunking:** Divide extracted content into smaller, manageable text chunks.
-- **Embedding Generation:** Convert text chunks into numerical vector representations using Hugging Face.
-- **Vector Search:** Store and search document embeddings using FAISS.
-- **Semantic Retrieval:** Retrieve relevant passages based on user questions.
-- **AI-Powered Responses:** Generate answers using an OpenAI LLM.
-- **Source References:** Display source PDF names and page numbers for retrieved passages.
-- **Interactive Chatbot:** Ask questions and receive responses through a Streamlit interface.
-- **Context-Based Answers:** Instruct the LLM to answer using retrieved document content and acknowledge when the documents do not contain enough information.
-
----
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| LangChain | Building LLM and RAG workflows |
-| Generative AI | Intelligent answer generation |
-| OpenAI API | Large Language Model integration |
-| Hugging Face | Text embedding generation |
-| Sentence Transformers | Semantic text representation |
-| FAISS | Vector storage and similarity search |
-| PyPDF | PDF text extraction |
-| Streamlit | Interactive web application |
-| Git and GitHub | Version control and project hosting |
-
----
-
-## 🏗️ System Architecture
-
-The application follows a Retrieval-Augmented Generation architecture.
+## Project structure
 
 ```text
-             USER
-               |
-               v
-       Upload PDF Documents
-               |
-               v
-        PDF Text Extraction
-             (PyPDF)
-               |
-               v
-         Text Chunking
-      (LangChain Splitter)
-               |
-               v
-       Embedding Generation
-       (Hugging Face Model)
-               |
-               v
-       FAISS Vector Index
-               |
-               |
-       USER ASKS QUESTION
-               |
-               v
-        Similarity Search
-               |
-               v
-       Retrieve Relevant
-          Text Chunks
-               |
-               v
-       LangChain Prompt
-               |
-               v
-         OpenAI LLM
-               |
-               v
-       Context-Aware Answer
-               |
-               v
-       Display Answer and
-         Source Passages
-```
-
----
-
-## ⚙️ How the Project Works
-
-### 1. Document Upload
-
-Users upload one or multiple PDF documents through the Streamlit application.
-
-### 2. Text Extraction
-
-The PyPDF library extracts text from each PDF page while preserving document names and page information.
-
-### 3. Text Chunking
-
-The extracted content is divided into smaller chunks using LangChain's `RecursiveCharacterTextSplitter`.
-
-This helps the retrieval system identify relevant information more effectively.
-
-### 4. Embedding Generation
-
-The Hugging Face Sentence Transformer model converts text chunks into numerical embeddings.
-
-Model used:
-
-`sentence-transformers/all-MiniLM-L6-v2`
-
-### 5. Vector Storage
-
-The generated embeddings are stored in a FAISS vector index.
-
-FAISS enables similarity-based searching to identify document passages related to user questions.
-
-### 6. Information Retrieval
-
-When users submit a question, the application searches the FAISS index and retrieves the most relevant text chunks.
-
-### 7. Response Generation
-
-LangChain combines the retrieved document context with the user's question and sends it to the OpenAI LLM.
-
-The LLM generates a response based on the supplied document context.
-
-### 8. Answer Display
-
-The application displays the generated response along with retrieved source passages, including PDF filenames and page numbers.
-
----
-
-## 📁 Project Structure
-
-```text
-Smart-Document-Assistant-GenAI-RAG/
-│
+smart_document_assistant/
 ├── app.py
-│
 ├── rag_engine.py
-│
 ├── requirements.txt
-│
 ├── .env.example
-│
 ├── .gitignore
-│
 ├── README.md
-│
 └── .streamlit/
     └── config.toml
 ```
 
-### File Description
+## Requirements
 
-| File | Description |
-|---|---|
-| `app.py` | Streamlit frontend and application workflow |
-| `rag_engine.py` | PDF processing, chunking, embedding, retrieval and LLM integration |
-| `requirements.txt` | Required Python packages |
-| `.env.example` | Example environment configuration |
-| `.gitignore` | Excludes sensitive and unnecessary files |
-| `README.md` | Project documentation |
-| `.streamlit/config.toml` | Streamlit application configuration |
+- Windows, macOS, or Linux
+- Python 3.10–3.12 recommended
+- Internet access for installing packages and downloading the embedding model
+- An OpenAI API key with API access and available billing/credits
 
----
+The embedding model is downloaded and runs locally. The OpenAI chat model uses API calls, which may incur charges. ChatGPT subscriptions and API billing are separate.
 
-## 💻 Installation and Setup
+## Setup on Windows (PowerShell)
 
-Follow these steps to run the project on your local machine.
+1. Open this folder in VS Code.
+2. Create a virtual environment:
 
-### Prerequisites
+   ```powershell
+   py -3.12 -m venv .venv
+   ```
 
-- Python 3.10, 3.11 or 3.12
-- Visual Studio Code
-- Git
-- Internet connection
-- OpenAI API key with API access and available quota
+3. Activate it:
 
-### Step 1: Clone the Repository
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
 
-```bash
-git clone https://github.com/YOUR-USERNAME/Smart-Document-Assistant-GenAI-RAG.git
-```
+   If PowerShell blocks activation, you can use Command Prompt:
 
-Navigate to the project directory:
+   ```cmd
+   .venv\Scripts\activate.bat
+   ```
 
-```bash
-cd Smart-Document-Assistant-GenAI-RAG
-```
+4. Upgrade pip and install dependencies:
 
-### Step 2: Create a Virtual Environment
+   ```powershell
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
 
-For Windows:
+5. Create your environment file:
 
-```powershell
-py -3.12 -m venv .venv
-```
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-Activate the environment:
+6. Open `.env` and replace the placeholder with your own API key:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+   ```text
+   OPENAI_API_KEY=your_real_key_here
+   OPENAI_MODEL=gpt-4o-mini
+   EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+   ```
 
-For macOS/Linux:
+   Never share your API key or commit `.env` to GitHub.
+
+7. Start the app:
+
+   ```powershell
+   streamlit run app.py
+   ```
+
+8. In the browser, upload PDFs in the sidebar and click **Process PDFs**. Once processing completes, ask questions in the chat box.
+
+## Setup on macOS / Linux
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-### Step 3: Install Dependencies
-
-Upgrade pip:
-
-```bash
 python -m pip install --upgrade pip
-```
-
-Install the required packages:
-
-```bash
 pip install -r requirements.txt
+cp .env.example .env
 ```
 
-### Step 4: Configure the API Key
-
-Create a `.env` file in the project root directory.
-
-Copy the configuration from `.env.example`:
-
-```env
-OPENAI_API_KEY=your_openai_api_key_here
-OPENAI_MODEL=gpt-4o-mini
-EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
-```
-
-Replace the placeholder with your valid OpenAI API key.
-
-**Important:** Never upload your `.env` file or API key to GitHub.
-
-### Step 5: Run the Application
-
-Start the Streamlit application:
+Add your API key to `.env`, then run:
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+## How the RAG pipeline works
 
-If it does not open automatically, visit:
+1. **Load:** PyPDF extracts text from each PDF page.
+2. **Split:** `RecursiveCharacterTextSplitter` creates smaller overlapping text chunks.
+3. **Embed:** Hugging Face converts each chunk into a numerical vector.
+4. **Index:** FAISS stores vectors for similarity search.
+5. **Retrieve:** The app searches for the most relevant chunks for the question.
+6. **Generate:** LangChain sends the question and retrieved context to the OpenAI chat model.
+7. **Cite:** The UI shows the retrieved PDF filenames and page numbers.
 
-```text
-http://localhost:8501
-```
+## Try these questions
 
----
+- Summarize the main topics in this document.
+- Explain the concept introduced in the second chapter.
+- What are the advantages and disadvantages mentioned in the PDF?
+- List the steps described for the process.
+- Which page discusses model evaluation?
 
-## 🧪 Example Usage
+Use questions whose answers are actually present in your uploaded PDFs.
 
-1. Open the Smart Document Assistant application.
-2. Upload a PDF containing Machine Learning, Deep Learning, Python, or other study material.
-3. Click the **Process PDFs** button.
-4. Wait for document extraction, embedding generation, and FAISS indexing.
-5
+## Important limitations
+
+- This version supports PDFs with selectable text. Scanned image-only PDFs require OCR before upload.
+- Answers depend on the quality and content of the uploaded documents and may be incorrect. Check the retrieved passages.
+- The app currently keeps the FAISS index in Streamlit session state. It is not a permanent multi-user database.
+- The app does not authenticate users. Do not upload confidential or sensitive documents.
+- The OpenAI API sends the question and retrieved document passages to the configured provider. Review the provider's data policies before using private documents.
+- A working OpenAI API key is required for answer generation.
+
+## Common issues
+
+### `OPENAI_API_KEY is missing`
+Check that `.env` is in the same folder as `app.py`, that the variable is spelled correctly, and restart Streamlit.
+
+### PDF contains no text
+The PDF may be scanned. Use OCR to create a searchable PDF, then upload it again.
+
+### Package installation fails
+Use Python 3.10, 3.11, or 3.12 in a fresh virtual environment, upgrade pip, and retry installation.
+
+### API authentication or quota error
+Check that the API key is valid and that API billing/credits are available.
+
+### App does not open
+Make sure the terminal is in the project folder and run `streamlit run app.py`.
+
+## Suggested future improvements
+
+- OCR support for scanned PDFs.
+- Persistent FAISS index and document management.
+- Chat history export.
+- Streaming LLM responses.
+- User login and access control.
+- Evaluation using a small question-and-answer test set.
+- Add a second LLM provider or a locally hosted model.
+
+## Resume description (use only after you have built and tested it)
+
+**Smart Document Assistant — Generative AI and RAG Application**  
+*Python, LangChain, Streamlit, Hugging Face, FAISS, OpenAI API*
+
+- Built a PDF question-answering application using Retrieval-Augmented Generation (RAG).
+- Implemented PDF text extraction, recursive chunking, and Hugging Face embeddings.
+- Used FAISS similarity search to retrieve relevant passages from uploaded documents.
+- Integrated an LLM through LangChain to generate context-grounded answers and show source pages.
